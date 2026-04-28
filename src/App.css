@@ -1,0 +1,206 @@
+/* src/App.css */
+
+/* 1. Global Variables & Reset */
+:root {
+  --spotify-green: #1db954;
+  --spotify-green-hover: #1ed760;
+  --bg-dark: #121212;
+  --card-bg: #181818;
+  --card-hover: #282828;
+  --text-main: #ffffff;
+  --text-dim: #b3b3b3;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+}
+
+.App {
+  max-width: 500px; /* Centered mobile-app look */
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 0 15px;
+}
+
+/* 2. Header & Auth Button */
+.header-main {
+  padding: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 20px;
+}
+
+.auth-btn {
+  background: transparent;
+  color: var(--spotify-green);
+  border: 1px solid var(--spotify-green);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-btn:hover {
+  background: var(--spotify-green);
+  color: white;
+}
+
+/* 3. Auth Form (Email/Password & OTP) */
+.auth-container {
+  max-width: 400px;
+  margin: 80px auto;
+  text-align: center;
+  background: var(--card-bg);
+  padding: 40px 25px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.auth-form input {
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #121212;
+  color: white;
+  font-size: 1rem;
+}
+
+.auth-form input:focus {
+  border-color: var(--spotify-green);
+  outline: none;
+}
+
+.login-submit-btn {
+  background: var(--spotify-green);
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.login-submit-btn:hover {
+  background: var(--spotify-green-hover);
+  transform: scale(1.02);
+}
+
+.toggle-auth {
+  margin-top: 20px;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* 4. Now Playing Card */
+.now-playing-card {
+  background: linear-gradient(135deg, #282828 0%, #121212 100%);
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 30px;
+}
+
+/* 5. Trending Section (Horizontal Scroll) */
+.trending-scroll-container {
+  margin: 40px 0;
+}
+
+.trending-list {
+  display: flex;
+  overflow-x: auto;
+  gap: 15px;
+  padding: 10px 0;
+  scrollbar-width: none;
+}
+
+.trending-list::-webkit-scrollbar {
+  display: none;
+}
+
+.trending-item {
+  min-width: 140px;
+  background: var(--card-bg);
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.trending-item:hover {
+  background: var(--card-hover);
+}
+
+.trending-item img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.add-btn {
+  background: var(--spotify-green);
+  border: none;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 6px;
+  border-radius: 4px;
+  width: 100%;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+/* 6. Queue Items */
+.song-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.vote-button {
+  background: transparent;
+  border: 1px solid #444;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.vote-button:hover {
+  border-color: var(--spotify-green);
+  color: var(--spotify-green);
+}
+
+/* 7. Loading State */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: var(--spotify-green);
+  font-weight: bold;
+  letter-spacing: 1px;
+}
